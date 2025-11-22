@@ -1,0 +1,15 @@
+# Attributes
+- text 
+- remarks
+- confidence 
+- (evaluation) for a model that predicts orientation
+
+# Label 
+# (evaluation) - for a model that predicts the evaluation
+# orientation 
+
+
+
+# Models
+- One that predicts orientation 
+- Another that predicts evaluation 
