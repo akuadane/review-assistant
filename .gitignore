@@ -1,0 +1,4 @@
+models/
+demo/backend/.venv/
+demo/backend/.env
+demo/frontend/node_modules/

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Assistant | AI-Powered Paper Review Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Decorative background elements -->
+        <div class="bg-gradient"></div>
+        <div class="bg-pattern"></div>
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <h1>Review Assistant</h1>
+            </div>
+            <p class="tagline">AI-Powered Paper Review Analysis</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <span class="section-number">01</span>
+                    <h2>Input</h2>
+                </div>
+
+                <div class="input-grid">
+                    <!-- Test Sample Selector -->
+                    <div class="form-group test-selector">
+                        <label for="testSample">Load Test Sample</label>
+                        <div class="select-wrapper">
+                            <select id="testSample">
+                                <option value="">— Select a sample review —</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Selector -->
+                    <div class="form-group">
+                        <label for="confidence">Confidence</label>
+                        <div class="select-wrapper">
+                            <select id="confidence">
+                                <option value="1">1 - Very Low</option>
+                                <option value="2">2 - Low</option>
+                                <option value="3" selected>3 - Medium</option>
+                                <option value="4">4 - High</option>
+                                <option value="5">5 - Very High</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Selector -->
+                    <div class="form-group">
+                        <label for="evaluation">Evaluation</label>
+                        <div class="select-wrapper">
+                            <select id="evaluation">
+                                <option value="-2">-2 Strong Reject</option>
+                                <option value="-1">-1 Reject</option>
+                                <option value="0" selected>0 Neutral</option>
+                                <option value="1">+1 Accept</option>
+                                <option value="2">+2 Strong Accept</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Text Area -->
+                <div class="form-group review-input">
+                    <label for="reviewText">Review Text</label>
+                    <textarea 
+                        id="reviewText" 
+                        placeholder="Enter the review text here, or select a test sample above..."
+                        rows="6"
+                    ></textarea>
+                    <span class="char-count"><span id="charCount">0</span> characters</span>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="btn-analyze" id="analyzeBtn">
+                    <span class="btn-text">Analyze Review</span>
+                    <span class="btn-icon">→</span>
+                    <div class="btn-loader"></div>
+                </button>
+            </section>
+
+            <!-- Divider -->
+            <div class="section-divider">
+                <span class="divider-dot"></span>
+                <span class="divider-dot"></span>
+                <span class="divider-dot"></span>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <h2>Analysis Results</h2>
+                </div>
+
+                <!-- Results Grid -->
+                <div class="results-grid">
+                    <!-- Prediction Card -->
+                    <div class="result-card prediction-card">
+                        <div class="card-header">
+                            <span class="card-icon">◇</span>
+                            <h3>Predicted Orientation</h3>
+                        </div>
+                        <div class="orientation-display">
+                            <div class="orientation-value" id="orientationValue">—</div>
+                            <div class="orientation-label" id="orientationLabel">Waiting for analysis...</div>
+                        </div>
+                        <div class="confidence-bar-container">
+                            <label>Model Confidence</label>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <span class="confidence-value" id="modelConfidence">—%</span>
+                        </div>
+                    </div>
+
+                    <!-- Misalignment Card -->
+                    <div class="result-card misalignment-card">
+                        <div class="card-header">
+                            <span class="card-icon">◆</span>
+                            <h3>Alignment Analysis</h3>
+                        </div>
+                        
+                        <div class="status-indicators">
+                            <div class="status-item">
+                                <span class="status-label">Misalignment</span>
+                                <span class="status-badge" id="misalignedBadge">—</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Needs Action</span>
+                                <span class="status-badge" id="attentionBadge">—</span>
+                            </div>
+                        </div>
+
+                        <div class="reason-box">
+                            <label>Analysis Notes</label>
+                            <p id="reasonText">Submit a review to see analysis results.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orientation Scale -->
+                <div class="orientation-scale">
+                    <div class="scale-labels">
+                        <span>Strongly Negative</span>
+                        <span>Negative</span>
+                        <span>Neutral</span>
+                        <span>Positive</span>
+                        <span>Strongly Positive</span>
+                    </div>
+                    <div class="scale-bar">
+                        <div class="scale-segment neg-2"></div>
+                        <div class="scale-segment neg-1"></div>
+                        <div class="scale-segment neutral"></div>
+                        <div class="scale-segment pos-1"></div>
+                        <div class="scale-segment pos-2"></div>
+                        <div class="scale-marker" id="scaleMarker"></div>
+                    </div>
+                    <div class="scale-values">
+                        <span>-2</span>
+                        <span>-1</span>
+                        <span>0</span>
+                        <span>+1</span>
+                        <span>+2</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Review Assistant Demo • Built for academic paper review analysis</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
