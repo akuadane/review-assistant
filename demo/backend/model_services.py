@@ -8,26 +8,21 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 model_tdidf_lg_orientation = joblib.load('../../models/tfidf_lr_orientation3.joblib')
 
 # XLM-RoBERTa model for orientation prediction
-XLM_ROBERTA_MODEL_PATH = '../frontend/xlm_roberta_base_orientation3/checkpoint-120'
+XLM_ROBERTA_MODEL_PATH = '../../models/xlm_roberta_base_orientation3/checkpoint-120'
 xlm_roberta_tokenizer = AutoTokenizer.from_pretrained(XLM_ROBERTA_MODEL_PATH)
 xlm_roberta_model = AutoModelForSequenceClassification.from_pretrained(XLM_ROBERTA_MODEL_PATH)
-xlm_roberta_model.eval()  # Set to evaluation mode
+xlm_roberta_model.eval() 
 
+BERT_MODEL_PATH = '../../models/fine_tuned_bert_model'
+bert_tokenizer = AutoTokenizer.from_pretrained(BERT_MODEL_PATH)
+bert_model = AutoModelForSequenceClassification.from_pretrained(BERT_MODEL_PATH)
+bert_model.eval()
 # Class labels mapping (index -> orientation label)
 CLASS_LABELS = [-1, 0, 1]
 
 
 def predict_orientation(text: str, confidence: int) -> tuple[int, np.ndarray]:
-    """
-    Predict orientation using TF-IDF Logistic Regression model.
-    
-    Args:
-        text: The review text
-        confidence: Confidence score (1-5)
-    
-    Returns:
-        Tuple of (predicted_label, probabilities)
-    """
+
     TEXT_COL = "text_full"
     NUM_COLS = ["confidence"]
     data = pd.DataFrame([{TEXT_COL: text, NUM_COLS[0]: confidence}], columns=[TEXT_COL] + NUM_COLS)
@@ -36,19 +31,8 @@ def predict_orientation(text: str, confidence: int) -> tuple[int, np.ndarray]:
     return CLASS_LABELS[label], probabilities[0]
 
 
-def predict_orientation_xlm_roberta(text: str, confidence: int = None) -> tuple[int, np.ndarray]:
-    """
-    Predict orientation using XLM-RoBERTa transformer model.
-    
-    Args:
-        text: The review text
-        confidence: Confidence score (optional, not used by this model but kept for API consistency)
-    
-    Returns:
-        Tuple of (predicted_label, probabilities)
-        - predicted_label: One of -1 (Negative), 0 (Neutral), 1 (Positive)
-        - probabilities: Array of probabilities for each class [P(-1), P(0), P(1)]
-    """
+def predict_orientation_xlm_roberta(text: str) -> tuple[int, np.ndarray]:
+   
     # Tokenize input text
     inputs = xlm_roberta_tokenizer(
         text,
@@ -71,3 +55,5 @@ def predict_orientation_xlm_roberta(text: str, confidence: int = None) -> tuple[
     predicted_label = CLASS_LABELS[predicted_idx]
     
     return predicted_label, probabilities
+
+ 

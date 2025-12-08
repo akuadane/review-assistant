@@ -13,29 +13,28 @@ function OrientationScale({ orientation }) {
   return (
     <div className="orientation-scale">
       <div className="scale-labels">
-        <span>Strongly Negative</span>
         <span>Negative</span>
         <span>Neutral</span>
         <span>Positive</span>
-        <span>Strongly Positive</span>
+     
       </div>
       <div className="scale-bar">
-        <div className="scale-segment neg-2" />
+      
         <div className="scale-segment neg-1" />
         <div className="scale-segment neutral" />
         <div className="scale-segment pos-1" />
-        <div className="scale-segment pos-2" />
+       
         <div 
           className={`scale-marker ${orientation !== null ? 'visible' : ''}`}
           style={{ left: `${getMarkerPosition()}%` }}
         />
       </div>
       <div className="scale-values">
-        <span>-2</span>
+       
         <span>-1</span>
         <span>0</span>
         <span>+1</span>
-        <span>+2</span>
+       
       </div>
     </div>
   );

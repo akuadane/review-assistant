@@ -99,18 +99,11 @@ function InputSection({
       </div>
 
       {/* Editor Text Area - For custom input */}
-      <div className="form-group editor-input">
-        <label htmlFor="editorText">Text</label>
-        <textarea
-          id="editorText"
-          placeholder="Enter or edit text here for analysis..."
-          rows={4}
-          value={formData.editorText || ''}
-          onChange={(e) => onFormChange('editorText', e.target.value)}
-        />
-        <span className="char-count">
-          <span>{(formData.editorText || '').length}</span> characters
-        </span>
+      <div className="form-group review-display">
+        <label htmlFor="reviewDisplay">Translation</label>
+        <div className="review-box" id="reviewDisplay">
+          {formData.translation || 'Select a test sample above to load a translation...'}
+        </div>
       </div>
 
       {/* Analyze Button */}

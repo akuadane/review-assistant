@@ -11,7 +11,7 @@ function App() {
   const [testSamples, setTestSamples] = useState([]);
   const [formData, setFormData] = useState({
     text: '',
-    editorText: '',
+    translation: '',
     confidence: 3,
     evaluation: 0,
     model: 'xlmr'
@@ -46,7 +46,8 @@ function App() {
         ...prev,
         text: sample.text,
         confidence: sample.confidence,
-        evaluation: sample.evaluation
+        evaluation: sample.evaluation,
+        translation: sample.translation
       }));
     } catch (error) {
       console.error('Failed to load sample:', error);
@@ -55,7 +56,7 @@ function App() {
 
   const analyzeReview = async () => {
     // Use editor text if provided, otherwise use loaded sample text
-    const textToAnalyze = formData.editorText.trim() || formData.text.trim();
+    const textToAnalyze = formData.text.trim();
     
     if (!textToAnalyze) {
       showNotification('Please enter text in the editor or select a sample.', 'warning');
